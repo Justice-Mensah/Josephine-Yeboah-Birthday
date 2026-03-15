@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Josephine! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@300;400;600;700&family=Satisfy&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sunset-orange: #FF6B35;
+      --coral: #FF8C61;
+      --pink: #FF6FA8;
+      --purple: #B565D8;
+      --yellow: #FFC93C;
+      --peach: #FFEAA7;
+      --cream: #FFF9F0;
+      --deep: #2D1B3D;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #FF6B35 0%, #FF8C61 25%, #FF6FA8 50%, #B565D8 75%, #7B68EE 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated background blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: var(--yellow);
+      top: -150px; left: -100px;
+      animation: blobFloat 12s ease-in-out infinite;
+    }
+    .blob-2 {
+      width: 600px; height: 600px;
+      background: var(--pink);
+      bottom: -200px; right: -150px;
+      animation: blobFloat 15s ease-in-out infinite reverse;
+    }
+    .blob-3 {
+      width: 400px; height: 400px;
+      background: var(--coral);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: blobPulse 10s ease-in-out infinite;
+    }
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, 30px) scale(1.1); }
+    }
+    @keyframes blobPulse {
+      0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    /* Floating balloons */
+    #balloons-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      font-size: clamp(2rem, 4vw, 3rem);
+      animation: balloonFloat var(--dur, 8s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0) rotate(var(--r1, -5deg)); }
+      50% { transform: translateY(-25px) rotate(var(--r2, 5deg)); }
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .hero-title {
+      font-family: 'Righteous', cursive;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      line-height: 0.95;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeInUp 1s 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      text-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .hero-title .happy {
+      display: block;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .birthday {
+      display: block;
+      color: white;
+      text-shadow: 
+        4px 4px 0 rgba(255,107,53,0.5),
+        -2px -2px 0 rgba(181,101,216,0.3);
+    }
+
+    .hero-name {
+      font-family: 'Satisfy', cursive;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeInUp 1s 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      letter-spacing: 0.02em;
+    }
+
+    .hero-emoji {
+      font-size: clamp(4rem, 10vw, 7rem);
+      display: inline-block;
+      margin: 1rem 0 2rem;
+      opacity: 0;
+      animation: fadeInUp 1s 0.9s cubic-bezier(0.34,1.56,0.64,1) forwards, spin 3s 2s ease-in-out infinite;
+    }
+    @keyframes spin {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    .hero-message {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      max-width: 600px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeInUp 1s 1.1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .hero-message strong {
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 2s forwards;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .scroll-arrow {
+      width: 30px;
+      height: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      position: relative;
+    }
+    .scroll-arrow::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: scrollDot 2s ease-in-out infinite;
+    }
+    @keyframes scrollDot {
+      0%, 100% { top: 8px; opacity: 1; }
+      50% { top: 30px; opacity: 0.3; }
+    }
+
+    /* Wishes section */
+    .wishes-section {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 2rem;
+      background: rgba(45, 27, 61, 0.3);
+      backdrop-filter: blur(20px);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Righteous', cursive;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: white;
+      line-height: 1.2;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    }
+
+    .wishes-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .wish-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .wish-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sunset-orange), var(--pink), var(--purple));
+    }
+    .wish-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .wish-icon {
+      font-size: 3rem;
+      margin-bottom: 1.25rem;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
+    }
+
+    .wish-title {
+      font-family: 'Righteous', cursive;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .wish-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+    }
+
+    /* Message section */
+    .message-section {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .message-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      padding: clamp(3rem, 6vw, 4rem);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    .message-emoji {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .message-text {
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+      line-height: 2;
+      color: white;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .message-text strong {
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .message-sign {
+      font-family: 'Satisfy', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--peach);
+      margin-top: 2rem;
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      background: rgba(45, 27, 61, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-name {
+      font-family: 'Righteous', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Click burst */
+    .burst-emoji {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstFly var(--dur) ease-out forwards;
+    }
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot)); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 650px) {
+      .wishes-section,
+      .message-section {
+        padding: 3rem 1.5rem;
+      }
+      .wishes-grid {
+        gap: 1.5rem;
+      }
+      .wish-card {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- Floating balloons -->
+<div id="balloons-container"></div>
+
+<!-- Hero section -->
+<section class="hero">
+  <div class="hero-badge">🎂 It's Your Special Day 🎂</div>
+  
+  <h1 class="hero-title">
+    <span class="happy">Happy</span>
+    <span class="birthday">Birthday</span>
+  </h1>
+  
+  <p class="hero-name">Josephine Yeboah</p>
+  
+  <div class="hero-emoji">🎉</div>
+  
+  <p class="hero-message">
+    Wishing you a day filled with <strong>joy</strong>, <strong>laughter</strong>, and all the beautiful things life has to offer!
+  </p>
+
+  <div class="scroll-down">
+    <span>Explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- Wishes section -->
+<section class="wishes-section">
+  <div class="section-header reveal">
+    <p class="section-label">✨ Special Wishes For You ✨</p>
+    <h2 class="section-title">May Your Year Be Filled With...</h2>
+  </div>
+
+  <div class="wishes-grid">
+    <div class="wish-card reveal">
+      <span class="wish-icon">🌟</span>
+      <h3 class="wish-title">Endless Joy</h3>
+      <p class="wish-text">
+        May every day bring you moments that make your heart smile and memories worth cherishing forever.
+      </p>
+    </div>
+
+    <div class="wish-card reveal">
+      <span class="wish-icon">💫</span>
+      <h3 class="wish-title">New Adventures</h3>
+      <p class="wish-text">
+        May this year open doors to exciting opportunities and experiences that help you grow and thrive.
+      </p>
+    </div>
+
+    <div class="wish-card reveal">
+      <span class="wish-icon">🌈</span>
+      <h3 class="wish-title">Beautiful Friendships</h3>
+      <p class="wish-text">
+        May you continue to meet wonderful people who appreciate you for the amazing person you are.
+      </p>
+    </div>
+
+    <div class="wish-card reveal">
+      <span class="wish-icon">✨</span>
+      <h3 class="wish-title">Dreams Come True</h3>
+      <p class="wish-text">
+        May every goal you set and every dream you chase become a beautiful reality this year.
+      </p>
+    </div>
+
+    <div class="wish-card reveal">
+      <span class="wish-icon">💛</span>
+      <h3 class="wish-title">Love & Laughter</h3>
+      <p class="wish-text">
+        May your days be filled with genuine laughter and surrounded by people who truly care about you.
+      </p>
+    </div>
+
+    <div class="wish-card reveal">
+      <span class="wish-icon">🎁</span>
+      <h3 class="wish-title">Countless Blessings</h3>
+      <p class="wish-text">
+        May this new chapter of your life be overflowing with blessings, big and small, every single day.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Message section -->
+<section class="message-section">
+  <div class="message-card reveal">
+    <div class="message-emoji">🎂</div>
+    
+    <p class="message-text">
+      <strong>Josephine</strong>, even though we just met, I wanted to take a moment to celebrate you today! 
+      May this birthday be the start of your <strong>best year yet</strong> — 
+      filled with amazing moments, beautiful surprises, and everything that makes you happy.
+      Here's to new friendships and wonderful memories ahead! 🥳
+    </p>
+    
+    <div class="message-sign">Cheers to you! 🎉</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <p class="footer-name">🎊 Josephine Yeboah 🎊</p>
+    <p class="footer-tagline">Happy Birthday · 2026</p>
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+  // ═══════════════════════════════════════════
+  //    F L O A T I N G   B A L L O O N S
+  // ═══════════════════════════════════════════
+  const balloonsContainer = document.getElementById('balloons-container');
+  const balloonEmojis = ['🎈','🎉','🎊','✨','🎁','🌟','💫','🎂'];
+  
+  for (let i = 0; i < 20; i++) {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+    balloon.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --dur: ${6 + Math.random() * 6}s;
+      --del: ${Math.random() * 4}s;
+      --r1: ${-10 + Math.random() * 20}deg;
+      --r2: ${-10 + Math.random() * 20}deg;
+    `;
+    balloonsContainer.appendChild(balloon);
+  }
+
+  // ═══════════════════════════════════════════
+  //    C L I C K   B U R S T   E F F E C T
+  // ═══════════════════════════════════════════
+  const burstEmojis = ['🎉','🎊','✨','🌟','💫','🎈','🎁','💛','🎂'];
+  
+  document.addEventListener('click', (e) => {
+    for (let i = 0; i < 8; i++) {
+      const burst = document.createElement('div');
+      burst.className = 'burst-emoji';
+      burst.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+      
+      const angle = (Math.PI * 2 / 8) * i;
+      const distance = 60 + Math.random() * 60;
+      
+      burst.style.cssText = `
+        left: ${e.clientX}px;
+        top: ${e.clientY}px;
+        --dur: ${0.8 + Math.random() * 0.5}s;
+        --tx: ${Math.cos(angle) * distance}px;
+        --ty: ${Math.sin(angle) * distance - 40}px;
+        --rot: ${Math.random() * 360}deg;
+      `;
+      
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 1500);
+    }
+  });
+
+  // ═══════════════════════════════════════════
+  //    S C R O L L   R E V E A L
+  // ═══════════════════════════════════════════
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
